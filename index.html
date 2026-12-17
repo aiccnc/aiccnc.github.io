@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AICNC — Phần mềm thiết kế nội thất và xuất G-code CNC</title>
 <meta name="description" content="AICNC là bộ phần mềm CNC nội thất cho xưởng tự sản xuất: plugin SketchUp, bóc tách vật tư, xếp tấm nesting, tạo đường dao và xuất G-code.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='none' stroke='%23f97316' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23f97316' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
   :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e8eaf0; --muted:#9aa3b2; --accent:#f97316; }
   * { box-sizing:border-box; }
@@ -15,8 +16,7 @@
   header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(15,17,21,.92); backdrop-filter:blur(6px); z-index:2; }
   header .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; gap:16px; }
   .logo { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px; }
-  .logo svg { width:28px; height:28px; }
-  .logo b { color:var(--accent); }
+  .logo img { height:44px; width:auto; display:block; }
   nav { display:flex; gap:18px; font-size:14px; color:var(--muted); flex-wrap:wrap; }
   nav a:hover { color:var(--text); }
   .hero { padding:80px 0 56px; }
@@ -53,10 +53,7 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="./" aria-label="AICNC">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="none" stroke="#f97316" stroke-width="2.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#f97316" stroke-width="2.5"/><circle cx="16" cy="16" r="2.5" fill="#f97316"/></svg>
-      <span>AICNC<b>.CLICK</b></span>
-    </a>
+    <a class="logo" href="./" aria-label="AICNC.CLICK — Design to CNC"><img src="assets/logo-aicnc.png" alt="AICNC.CLICK — Design to CNC" width="119" height="48"></a>
     <nav>
       <a href="#san-pham">Sản phẩm</a>
       <a href="#tinh-nang">Tính năng</a>
