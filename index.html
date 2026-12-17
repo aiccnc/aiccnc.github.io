@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICNC — Phần mềm thiết kế nội thất và xuất G-code CNC</title>
+<meta name="description" content="AICNC là bộ phần mềm CNC nội thất cho xưởng tự sản xuất: plugin SketchUp, bóc tách vật tư, xếp tấm nesting, tạo đường dao và xuất G-code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='none' stroke='%23f97316' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23f97316' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f97316'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e8eaf0; --muted:#9aa3b2; --accent:#f97316; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(15,17,21,.92); backdrop-filter:blur(6px); z-index:2; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; gap:16px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px; }
+  .logo svg { width:28px; height:28px; }
+  .logo b { color:var(--accent); }
+  nav { display:flex; gap:18px; font-size:14px; color:var(--muted); flex-wrap:wrap; }
+  nav a:hover { color:var(--text); }
+  .hero { padding:80px 0 56px; }
+  .eyebrow { color:var(--accent); font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  h1 { font-size:clamp(32px, 5vw, 54px); line-height:1.15; margin:12px 0 18px; max-width:820px; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 28px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:8px; font-weight:600; border:1px solid var(--line); background:var(--panel); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#111; }
+  .btn:hover { filter:brightness(1.1); }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; margin:6px 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:8px; transition:border-color .15s; }
+  a.card:hover { border-color:var(--accent); }
+  .card .num { color:var(--accent); font-size:13px; font-weight:700; letter-spacing:1.5px; }
+  .card h3 { margin:0; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .card .more { margin-top:auto; color:var(--accent); font-size:14px; font-weight:600; padding-top:6px; }
+  .steps { display:flex; flex-wrap:wrap; gap:10px; counter-reset:s; }
+  .step { flex:1 1 150px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .step small { color:var(--accent); font-weight:700; letter-spacing:1px; }
+  .step div { font-weight:600; margin-top:4px; }
+  .compat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .compat div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .compat b { display:block; color:var(--muted); font-size:13px; font-weight:600; margin-bottom:4px; }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer nav a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="AICNC">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="none" stroke="#f97316" stroke-width="2.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#f97316" stroke-width="2.5"/><circle cx="16" cy="16" r="2.5" fill="#f97316"/></svg>
+      <span>AICNC<b>.CLICK</b></span>
+    </a>
+    <nav>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="https://aicnc.click/">aicnc.click ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">AICNC · Design to CNC</div>
+    <h1>Từ bản vẽ nội thất đến <span>G-code</span> chạy máy CNC.</h1>
+    <p class="lead">AICNC là bộ phần mềm CNC nội thất cho xưởng tự sản xuất: đẩy bản vẽ từ plugin SketchUp lên web, bóc tách tấm và vật tư, xếp tấm nesting, tạo đường chạy dao và xuất G-code.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://aicnc.click/">Vào trang chính AICNC</a>
+      <a class="btn" href="https://gcode.aicnc.click/">Mở AICNC Gcode</a>
+      <a class="btn" href="cabinet-pro/huong-dan.html">Hướng dẫn AIC Cabinet Pro</a>
+    </div>
+  </div>
+
+  <section id="san-pham">
+    <div class="wrap">
+      <div class="eyebrow">Sản phẩm</div>
+      <h2>Công cụ cho xưởng nội thất CNC</h2>
+      <div class="grid">
+        <a class="card" href="https://gcode.aicnc.click/">
+          <div class="num">WEB APP</div>
+          <h3>AICNC Gcode</h3>
+          <p>Nhận dự án từ SketchUp hoặc DXF, xếp tấm, tạo đường dao và tải file G-code theo cấu hình máy của xưởng.</p>
+          <span class="more">gcode.aicnc.click →</span>
+        </a>
+        <a class="card" href="https://cabinet.aicnc.click/">
+          <div class="num">PLUGIN SKETCHUP</div>
+          <h3>AIC Cabinet Pro</h3>
+          <p>Dựng tủ bếp, tủ áo, chia khoang, cánh và ngăn kéo ngay trong SketchUp; lưu và chia sẻ mẫu tủ qua thư viện đám mây.</p>
+          <span class="more">cabinet.aicnc.click →</span>
+        </a>
+        <a class="card" href="cabinet-pro/huong-dan.html">
+          <div class="num">HƯỚNG DẪN</div>
+          <h3>Hướng dẫn từng bước</h3>
+          <p>14 bài hướng dẫn có ảnh chụp thật trong SketchUp, từ tủ đầu tiên đến xuất chi tiết gửi sang GCODE AIC.</p>
+          <span class="more">Xem hướng dẫn →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tinh-nang">
+    <div class="wrap">
+      <div class="eyebrow">Tính năng</div>
+      <h2>Giải pháp phần mềm cho sản xuất nội thất CNC</h2>
+      <div class="grid">
+        <a class="card" href="https://aicnc.click/plugin-sketchup-cho-san-xuat-noi-that-cnc/">
+          <div class="num">01 · DESIGN</div><h3>Plugin SketchUp</h3>
+          <p>Đẩy bản vẽ từ SketchUp lên web, quản lý trong kho bản vẽ và dự án nhóm.</p><span class="more">Xem thêm →</span>
+        </a>
+        <a class="card" href="https://aicnc.click/phan-mem-boc-tach-vat-tu-noi-that/">
+          <div class="num">02 · PANEL</div><h3>Bóc tách vật tư</h3>
+          <p>Danh sách tấm kèm kích thước và vật liệu, nhập DXF, xuất BOM.</p><span class="more">Xem thêm →</span>
+        </a>
+        <a class="card" href="https://aicnc.click/phan-mem-nesting-van-go/">
+          <div class="num">03 · NESTING</div><h3>Xếp tấm nesting</h3>
+          <p>Xếp chi tiết lên ván, so sánh nhiều cách xếp, dùng ván tận dụng.</p><span class="more">Xem thêm →</span>
+        </a>
+        <a class="card" href="https://aicnc.click/phan-mem-tao-duong-chay-dao-cnc/">
+          <div class="num">04 · CAM</div><h3>Đường chạy dao</h3>
+          <p>Chọn kiểu đường cắt, xuống dao thoải, sơ đồ cắt có số thứ tự.</p><span class="more">Xem thêm →</span>
+        </a>
+        <a class="card" href="https://aicnc.click/phan-mem-xuat-g-code-cnc/">
+          <div class="num">05 · G-CODE</div><h3>Xuất G-code</h3>
+          <p>Gán layer với dao theo cấu hình máy, hỗ trợ G02/G03, tải file G-code.</p><span class="more">Xem thêm →</span>
+        </a>
+        <a class="card" href="https://aicnc.click/phan-mem-gia-cong-cnc-noi-that/">
+          <div class="num">06 · CNC</div><h3>Gia công CNC</h3>
+          <p>Mô phỏng, chia tấm cho 2 máy, tem dán tấm và phiếu lắp.</p><span class="more">Xem thêm →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="quy-trinh">
+    <div class="wrap">
+      <div class="eyebrow">Quy trình</div>
+      <h2>Từ thiết kế đến gia công CNC</h2>
+      <div class="steps">
+        <div class="step"><small>01 · DESIGN</small><div>Thiết kế mô hình</div></div>
+        <div class="step"><small>02 · PANEL</small><div>Bóc tách panel</div></div>
+        <div class="step"><small>03 · NESTING</small><div>Tối ưu xếp tấm</div></div>
+        <div class="step"><small>04 · CAM</small><div>Đường chạy dao</div></div>
+        <div class="step"><small>05 · G-CODE</small><div>Xuất G-code</div></div>
+        <div class="step"><small>06 · CNC</small><div>Gia công</div></div>
+      </div>
+      <div class="compat" style="margin-top:24px">
+        <div><b>File đầu vào</b>Dự án đẩy từ SketchUp (plugin AICNC) · DXF</div>
+        <div><b>Định dạng xuất</b>G-code (.nc) · DXF · tem nhãn chi tiết</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 AICNC.CLICK — Design to CNC</div>
+    <nav>
+      <a href="https://aicnc.click/cam-nang-aicnc/">Cẩm nang</a>
+      <a href="https://www.youtube.com/@AICNC-Gcode">YouTube</a>
+      <a href="https://www.facebook.com/aiccnc/">Facebook</a>
+      <a href="https://www.tiktok.com/@aicncgcode">TikTok</a>
+      <a href="https://zalo.me/g/lhfzmhruuy4wpdpvcy6z">Zalo</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
