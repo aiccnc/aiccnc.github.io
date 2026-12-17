@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AICNC — Từ bản vẽ nội thất đến G-code chạy máy CNC</title>
+<title>AICNC — Từ thiết kế tủ trên SketchUp đến gia công CNC</title>
 <meta name="description" content="AICNC: plugin SketchUp, bóc tách vật tư, xếp tấm nesting, đường chạy dao và xuất G-code cho xưởng nội thất CNC. AICNC Gcode và AIC Cabinet Pro.">
 <meta property="og:title" content="AICNC — Design to CNC">
 <meta property="og:description" content="Từ bản vẽ SketchUp đến G-code chạy máy CNC: bóc tách, xếp tấm, đường dao, tem nhãn.">
@@ -11,7 +11,9 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/hero-bg-neon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   --bg:#0a0a0b; --bg2:#111114; --card:#15151a; --line:#26262d; --line2:#33333c;
@@ -20,7 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -42,19 +44,19 @@ header nav a.cta:hover{background:var(--accent2)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-primary{background:linear-gradient(180deg,#fb8a3c,#f06b0c);color:#140800;box-shadow:0 10px 30px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-primary:hover{box-shadow:0 16px 40px -8px rgba(249,115,22,.6),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn-zalo{background:var(--zalo);color:#fff;box-shadow:0 10px 30px -10px rgba(0,104,255,.6)}
+.btn-zalo{background:var(--zalo);color:#fff}
 .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2);color:#e6e6ea}
 .btn-ghost:hover{border-color:var(--accent);color:#fff}
 
 /* hero */
 .hero{position:relative;padding:88px 0 40px;isolation:isolate;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/img/hero-bg-neon.webp) center 35%/cover no-repeat;opacity:.55}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/img/hero-bg-neon.webp) center 35%/cover no-repeat;opacity:.3}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 30%,rgba(10,10,11,.25),var(--bg) 85%),linear-gradient(180deg,rgba(10,10,11,.6),transparent 30%,var(--bg))}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:var(--accent2);border:1px solid rgba(249,115,22,.35);background:rgba(249,115,22,.08);padding:6px 14px;border-radius:999px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.hero-copy{text-align:center;max-width:880px;margin:0 auto}
-.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:22px 0 20px}
-.hero h1 .hl{white-space:nowrap;background:linear-gradient(90deg,#ffb36b,#f97316 55%,#ff5a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(249,115,22,.35))}
+.hero-copy{text-align:center;max-width:960px;margin:0 auto}
+.hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:22px 0 20px}
+.hero h1 .hl{white-space:nowrap;background:linear-gradient(90deg,#ffb36b,#f97316 55%,#ff5a1f);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .hero p.lead{font-size:clamp(16px,2vw,19px);color:#b9b9c4;max-width:720px;margin:0 auto}
 .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .hero .sub-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:14.5px;color:var(--muted)}
@@ -63,7 +65,7 @@ header nav a.cta:hover{background:var(--accent2)}
 
 /* app window mock */
 .shot{margin:60px auto 0;max-width:1040px;position:relative}
-.shot::before{content:"";position:absolute;inset:-40px -20px 30%;background:radial-gradient(50% 60% at 50% 60%,rgba(249,115,22,.35),transparent 70%);filter:blur(30px);z-index:-1}
+.shot::before{content:"";position:absolute;inset:-40px -20px 30%;background:radial-gradient(50% 60% at 50% 60%,rgba(249,115,22,.16),transparent 70%);filter:blur(30px);z-index:-1}
 .win{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0e0e11;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(249,115,22,.08)}
 .win .bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#17171b;border-bottom:1px solid rgba(255,255,255,.06)}
 .win .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a42}
@@ -87,7 +89,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:
 .products{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:900px){.products{grid-template-columns:1fr}}
 .prod{display:flex;flex-direction:column;border-radius:20px;background:linear-gradient(180deg,#17171c,#111114);border:1px solid var(--line);overflow:hidden;transition:.25s}
-.prod:hover{border-color:rgba(249,115,22,.55);transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(249,115,22,.35)}
+.prod:hover{border-color:rgba(249,115,22,.55);transform:translateY(-4px)}
 .prod .img{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#0c0c0e}
 .prod .img img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s}
 .prod:hover .img img{transform:scale(1.035)}
@@ -114,6 +116,24 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:
 .feat h3{font-size:19px}
 .feat p{color:#a8a8b3;font-size:15px}
 .feat span{margin-top:auto;padding-top:8px;font-size:14px;color:var(--accent2)}
+
+
+/* feature showcase */
+.showcase{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+@media (max-width:900px){.showcase{grid-template-columns:1fr}}
+.tabs{display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tabs button{min-width:240px;scroll-snap-align:start}}
+.tabs button{all:unset;cursor:pointer;display:grid;gap:2px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);transition:.2s}
+.tabs button small{font-size:11px;color:var(--muted)}
+.tabs button b{font-size:16.5px;color:#e8e8ee}
+.tabs button span{font-size:14px;color:#9d9da8;display:none}
+.tabs button:hover{border-color:var(--line2)}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:linear-gradient(90deg,rgba(249,115,22,.12),var(--card) 70%)}
+.tabs button[aria-selected=true] small{color:var(--accent2)}
+.tabs button[aria-selected=true] span{display:block}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage .win img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.stage .more{display:inline-block;margin-top:14px;color:var(--accent2);font-weight:600}
 
 /* process */
 .process{background:linear-gradient(180deg,var(--bg),#0d0d10 40%,var(--bg))}
@@ -175,7 +195,7 @@ footer nav a:hover{color:#fff}
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow mono"><i></i>AICNC · DESIGN TO CNC</span>
-        <h1>Từ bản vẽ nội thất đến <span class="hl">G-code</span> chạy máy CNC.</h1>
+        <h1>Từ thiết kế tủ trên SketchUp đến <span class="hl">gia công CNC</span>.</h1>
         <p class="lead">Bộ phần mềm CNC nội thất cho xưởng tự sản xuất: đẩy bản vẽ từ plugin SketchUp lên web, bóc tách tấm và vật tư, xếp tấm nesting, tạo đường chạy dao và xuất G-code.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://aicnc.click/api/plugin/rbz">
@@ -184,14 +204,12 @@ footer nav a:hover{color:#fff}
           <a class="btn btn-ghost" href="https://home-gcode.aicnc.click/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="m9 9-2 2 2 2M15 9l2 2-2 2"/></svg>
             Mở AICNC Gcode</a>
-          <a class="btn btn-zalo" href="https://zalo.me/g/lhfzmhruuy4wpdpvcy6z">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7L5 21.5l3.6-1.8c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>
-            Nhóm Zalo AICNC</a>
         </div>
         <div class="sub-links">
           <a href="cabinet-pro/huong-dan.html">Hướng dẫn AIC Cabinet Pro</a>
           <a href="https://aicnc.click/">Trang chính aicnc.click</a>
           <a href="https://aicnc.click/cam-nang-aicnc/">Cẩm nang</a>
+          <a href="https://zalo.me/g/lhfzmhruuy4wpdpvcy6z">Hỏi đáp nhóm Zalo</a>
         </div>
       </div>
 
@@ -249,32 +267,22 @@ footer nav a:hover{color:#fff}
         <h2>Giải pháp phần mềm cho sản xuất nội thất CNC</h2>
         <p>Sáu bước từ bản vẽ đến máy cắt, mỗi bước một màn hình riêng.</p>
       </div>
-      <div class="features">
-        <a class="feat rv" href="https://aicnc.click/plugin-sketchup-cho-san-xuat-noi-that-cnc/">
-          <div class="img"><img src="assets/img/ban-ve-1600x1000.webp" alt="Kho bản vẽ đẩy từ SketchUp" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">01 · DESIGN</small><h3>Plugin SketchUp</h3><p>Đẩy bản vẽ từ SketchUp lên web, quản lý trong kho bản vẽ và dự án nhóm.</p><span>Xem thêm →</span></div>
-        </a>
-        <a class="feat rv" href="https://aicnc.click/phan-mem-boc-tach-vat-tu-noi-that/">
-          <div class="img"><img src="assets/img/ds-tam-1600x1000.webp" alt="Danh sách tấm bóc tách" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">02 · PANEL</small><h3>Bóc tách vật tư</h3><p>Danh sách tấm kèm kích thước và vật liệu, nhập DXF, xuất BOM.</p><span>Xem thêm →</span></div>
-        </a>
-        <a class="feat rv" href="https://aicnc.click/phan-mem-nesting-van-go/">
-          <div class="img"><img src="assets/img/xep-tam-1600x1000.webp" alt="Xếp tấm nesting" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">03 · NESTING</small><h3>Xếp tấm nesting</h3><p>Xếp chi tiết lên ván, so sánh nhiều cách xếp, dùng ván tận dụng.</p><span>Xem thêm →</span></div>
-        </a>
-        <a class="feat rv" href="https://aicnc.click/phan-mem-tao-duong-chay-dao-cnc/">
-          <div class="img"><img src="assets/img/duong-dao-1600x1000.webp" alt="Đường chạy dao" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">04 · CAM</small><h3>Đường chạy dao</h3><p>Chọn kiểu đường cắt, xuống dao thoải, sơ đồ cắt có số thứ tự.</p><span>Xem thêm →</span></div>
-        </a>
-        <a class="feat rv" href="https://aicnc.click/phan-mem-xuat-g-code-cnc/">
-          <div class="img"><img src="assets/img/dao-cu-1600x1000.webp" alt="Cấu hình dao cụ và xuất G-code" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">05 · G-CODE</small><h3>Xuất G-code</h3><p>Gán layer với dao theo cấu hình máy, hỗ trợ G02/G03, tải file G-code.</p><span>Xem thêm →</span></div>
-        </a>
-        <a class="feat rv" href="https://aicnc.click/phan-mem-gia-cong-cnc-noi-that/">
-          <div class="img"><img src="assets/img/tem-nhan-1600x1000.webp" alt="Tem nhãn dán tấm" loading="lazy" width="1600" height="1000"></div>
-          <div class="body"><small class="mono">06 · CNC</small><h3>Gia công CNC</h3><p>Mô phỏng, chia tấm cho 2 máy, tem dán tấm và phiếu lắp.</p><span>Xem thêm →</span></div>
-        </a>
+      <div class="showcase rv">
+        <div class="tabs" role="tablist" aria-label="Tính năng">
+          <button role="tab" id="t0" aria-controls="p-feat" aria-selected="true" data-i="0"><small class="mono">01 · DESIGN</small><b>Plugin SketchUp</b><span>Đẩy bản vẽ từ SketchUp lên web, quản lý trong kho bản vẽ và dự án nhóm.</span></button>
+          <button role="tab" id="t1" aria-controls="p-feat" aria-selected="false" data-i="1"><small class="mono">02 · PANEL</small><b>Bóc tách vật tư</b><span>Danh sách tấm kèm kích thước và vật liệu, nhập DXF, xuất BOM.</span></button>
+          <button role="tab" id="t2" aria-controls="p-feat" aria-selected="false" data-i="2"><small class="mono">03 · NESTING</small><b>Xếp tấm nesting</b><span>Xếp chi tiết lên ván, so sánh nhiều cách xếp, dùng ván tận dụng.</span></button>
+          <button role="tab" id="t3" aria-controls="p-feat" aria-selected="false" data-i="3"><small class="mono">04 · CAM</small><b>Đường chạy dao</b><span>Chọn kiểu đường cắt, xuống dao thoải, sơ đồ cắt có số thứ tự.</span></button>
+          <button role="tab" id="t4" aria-controls="p-feat" aria-selected="false" data-i="4"><small class="mono">05 · G-CODE</small><b>Xuất G-code</b><span>Gán layer với dao theo cấu hình máy, hỗ trợ G02/G03, tải file G-code.</span></button>
+          <button role="tab" id="t5" aria-controls="p-feat" aria-selected="false" data-i="5"><small class="mono">06 · CNC</small><b>Gia công CNC</b><span>Mô phỏng, chia tấm cho 2 máy, tem dán tấm và phiếu lắp.</span></button>
+        </div>
+        <div class="stage" id="p-feat" role="tabpanel" aria-labelledby="t0">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span id="feat-cap">Plugin SketchUp</span></div>
+            <img id="feat-img" src="assets/img/ban-ve-1600x1000.webp" alt="Kho bản vẽ đẩy từ SketchUp" width="1600" height="1000" loading="lazy"></div>
+          <a id="feat-more" class="more" href="https://aicnc.click/plugin-sketchup-cho-san-xuat-noi-that-cnc/">Xem chi tiết tính năng →</a>
+        </div>
       </div>
+      <script>window.__FEAT=[{"u": "https://aicnc.click/plugin-sketchup-cho-san-xuat-noi-that-cnc/", "img": "assets/img/ban-ve-1600x1000.webp", "alt": "Kho bản vẽ đẩy từ SketchUp"}, {"u": "https://aicnc.click/phan-mem-boc-tach-vat-tu-noi-that/", "img": "assets/img/ds-tam-1600x1000.webp", "alt": "Danh sách tấm bóc tách"}, {"u": "https://aicnc.click/phan-mem-nesting-van-go/", "img": "assets/img/xep-tam-1600x1000.webp", "alt": "Xếp tấm nesting"}, {"u": "https://aicnc.click/phan-mem-tao-duong-chay-dao-cnc/", "img": "assets/img/duong-dao-1600x1000.webp", "alt": "Đường chạy dao"}, {"u": "https://aicnc.click/phan-mem-xuat-g-code-cnc/", "img": "assets/img/dao-cu-1600x1000.webp", "alt": "Cấu hình dao cụ và xuất G-code"}, {"u": "https://aicnc.click/phan-mem-gia-cong-cnc-noi-that/", "img": "assets/img/tem-nhan-1600x1000.webp", "alt": "Tem nhãn dán tấm"}];</script>
     </div>
   </section>
 
@@ -340,6 +348,17 @@ footer nav a:hover{color:#fff}
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+
+(function(){
+  var F=window.__FEAT,btns=document.querySelectorAll('.tabs button');if(!F)return;
+  var img=document.getElementById('feat-img'),cap=document.getElementById('feat-cap'),more=document.getElementById('feat-more'),panel=document.getElementById('p-feat');
+  F.forEach(function(f){var p=new Image();p.src=f.img});
+  function sel(i){btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+    img.src=F[i].img;img.alt=F[i].alt;cap.textContent=btns[i].querySelector('b').textContent;more.href=F[i].u;panel.setAttribute('aria-labelledby','t'+i)}
+  btns.forEach(function(b,i){b.addEventListener('click',function(){sel(i)});
+    b.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();var j=(i+k+btns.length)%btns.length;sel(j);btns[j].focus()}})});
+  sel(0);
 })();
 </script>
 </body>
